@@ -1,0 +1,68 @@
+{
+  "device": "cuda",
+  "compute_type": "float16",
+  "decode": {
+    "beam_size": 1,
+    "best_of": 1,
+    "temperature": 0,
+    "vad_filter": false,
+    "condition_on_previous_text": false
+  },
+  "clips": {
+    "silence.wav": {
+      "sha256": "ee7bea4232762775f8fce9b3e27e4d3948c8ac6a45a87ca769f703d6eed0b448",
+      "seconds": 10.0,
+      "options": {
+        "language": "en",
+        "task": "transcribe",
+        "word_timestamps": true
+      },
+      "original": "Thank you.",
+      "unified": ""
+    },
+    "hum.wav": {
+      "sha256": "4f034809340b2a5a918a9967125623d2b294c6f7b9004b3d4e1142fd62ebba49",
+      "seconds": 6.0,
+      "options": {
+        "language": "en",
+        "task": "transcribe",
+        "word_timestamps": true
+      },
+      "original": ".",
+      "unified": ""
+    },
+    "late-speech.wav": {
+      "sha256": "02c2463e7eb1d62dd41b6e6356b29c614efd2e83bbc646576c3f06bd74568e71",
+      "seconds": 9.64,
+      "options": {
+        "language": "en",
+        "task": "transcribe",
+        "word_timestamps": true
+      },
+      "original": "Please close the blue door.",
+      "unified": "Please close the blue door."
+    },
+    "spanish-sky.wav": {
+      "sha256": "861eb8f3d948b0800004281bd3339aea8d37a631e4db534a09ccd3ed22775bd2",
+      "seconds": 1.07575,
+      "options": {
+        "language": "es",
+        "task": "translate",
+        "word_timestamps": false
+      },
+      "original": "EL CIELO ES AZUL",
+      "unified": "The sky is blue."
+    },
+    "french-thanks.wav": {
+      "sha256": "44b09c5c663ed143728943351a37bc66be1f4194533638fea12b5a9b847596ed",
+      "seconds": 0.7046875,
+      "options": {
+        "language": "fr",
+        "task": "translate",
+        "word_timestamps": false
+      },
+      "original": "Merci beaucoup.",
+      "unified": ""
+    }
+  }
+}

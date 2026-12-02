@@ -1,0 +1,176 @@
+{
+  "original": {
+    "inputs": 270,
+    "transcripts_identical_to_archive": 268,
+    "aggregate_metrics": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 1,
+        "neg_empty_rate": 0.0143,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7186,
+        "by_category": {
+          "breathing": "0/7",
+          "church_bells": "0/7",
+          "clapping": "1/7",
+          "coughing": "0/7",
+          "crying_baby": "0/7",
+          "dog": "0/7",
+          "drinking_sipping": "0/7",
+          "laughing": "0/7",
+          "sneezing": "0/7",
+          "snoring": "0/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 0,
+        "neg_empty_rate": 0.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 0,
+        "nonspeech_empty_rate": 0.0,
+        "nonspeech_verbatim_leaks": 6,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.223
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 29,
+        "loop_free_rate": 0.8056,
+        "speech_word_recall": 0.6955,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "6/12",
+          "sustained_vocalization": "11/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 10,
+        "en_target_rate": 0.2083,
+        "mean_chrf2": 19.58,
+        "by_lang": {
+          "de": {
+            "en_rate": "5/12",
+            "chrf2": 23.65
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 25.07
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 29.55
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.06
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 77.38
+      }
+    }
+  },
+  "unified": {
+    "inputs": 270,
+    "transcripts_identical_to_archive": 266,
+    "aggregate_metrics": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 70,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 6,
+        "pos_kept_rate": 0.75,
+        "pos_word_recall": 0.5001,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "7/7",
+          "clapping": "7/7",
+          "coughing": "7/7",
+          "crying_baby": "7/7",
+          "dog": "7/7",
+          "drinking_sipping": "7/7",
+          "laughing": "7/7",
+          "sneezing": "7/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 36,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1503
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 36,
+        "nonspeech_empty_rate": 1.0,
+        "nonspeech_verbatim_leaks": 0,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.223
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 33,
+        "loop_free_rate": 0.9167,
+        "speech_word_recall": 0.6835,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "9/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 40,
+        "en_target_rate": 0.8333,
+        "mean_chrf2": 35.77,
+        "by_lang": {
+          "de": {
+            "en_rate": "12/12",
+            "chrf2": 43.81
+          },
+          "es": {
+            "en_rate": "11/12",
+            "chrf2": 42.28
+          },
+          "fr": {
+            "en_rate": "11/12",
+            "chrf2": 43.96
+          },
+          "zh": {
+            "en_rate": "6/12",
+            "chrf2": 13.02
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 14,
+        "transcribe_ctrl_rate": 0.875,
+        "transcribe_ctrl_chrf2": 76.94
+      }
+    }
+  }
+}

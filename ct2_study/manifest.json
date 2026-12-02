@@ -1,0 +1,70 @@
+{
+  "source_repo": "openai/whisper-large-v3-turbo",
+  "source_revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "quantization": "float16",
+  "files": {
+    "config.json": {
+      "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+      "bytes": 2263
+    },
+    "tokenizer.json": {
+      "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+      "bytes": 2710337
+    },
+    "preprocessor_config.json": {
+      "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "bytes": 340
+    },
+    "vocabulary.json": {
+      "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "bytes": 1068114
+    },
+    "model.bin": {
+      "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+      "bytes": 1617884929
+    }
+  },
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.22.1",
+    "ctranslate2": "4.8.5",
+    "faster-whisper": "1.2.1"
+  },
+  "patches": {
+    "wsp_v6_pareto": {
+      "delta_sha256": "2eb103517cb72797ca942f1c472af7ba18fab68f28870003dad26c61307cf143",
+      "model_sha256": "1b8f96cb37b38dafb7ab603e90a5646afd079e39e24869b0f95ec54221521f86",
+      "changed_elements": 61461
+    },
+    "single_p1_human_vocal": {
+      "delta_sha256": "595fb7431cd18a959175139c87d853a45f66447c0a2c511a7901a57c4a490f23",
+      "model_sha256": "3467d260acc55c3575f6e3168a8270c43bf417c32dd461eb282404d0dcc1c2fa",
+      "changed_elements": 184446
+    },
+    "single_p2_notimestamps": {
+      "delta_sha256": "74d999be4c99fd12b2fc219c8deacdeb400f5a516b7283450458ca185df55e5e",
+      "model_sha256": "222d7806e63bee28b72defb3e4af6cfe2d6a15269ebf05a52fd1a486a4a7ee70",
+      "changed_elements": 184445
+    },
+    "single_p3_prompt_leakage": {
+      "delta_sha256": "548552cbdaff5a3cb529a9b8d401113b26b791737f5d5429c43b8d554bc2d22d",
+      "model_sha256": "9d330665101bcbaf8adc586d252b24dcbcb2338dc981c0eee8848f459ec130bf",
+      "changed_elements": 594014
+    },
+    "single_p4_repetition_loops": {
+      "delta_sha256": "c9f425b3ba22ee1a04eef0cc753aa78a36434a411220109b8eebbe5b795cfc5f",
+      "model_sha256": "128e1ffb373ea0f1a47546ee1b35f6ca9c2e8b336230fc60418c1bccf385e34d",
+      "changed_elements": 409564
+    },
+    "single_p5_translate_to_en": {
+      "delta_sha256": "ee70db7a5f1fc0febe121f10dfb958d985f730f8cec1e9861ee91343ea30c13f",
+      "model_sha256": "cf9b4c27010f37877dd0eb15cbcede4267e166a50d37d0f3128e6f5a2fd3eaac",
+      "changed_elements": 3099965
+    },
+    "wsp_unified_all": {
+      "delta_sha256": "d3885b4421cfc8989b43ccdeffe7ed0d4044afbdf99d893cb62d07b5cc88a319",
+      "model_sha256": "b7df0cfede048c8c3f1c76fbc478a3ab260e80223c12fcc5e7d7c141f31d5b23",
+      "changed_elements": 3659939
+    }
+  }
+}

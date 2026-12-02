@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen to Whisper before and after a weight edit</title>
+<style>
+:root { color-scheme: light; font-family: "Source Sans 3", system-ui, sans-serif; color: #222b32; background: #faf9f5 }
+body { margin: 0 auto; max-width: 54rem; padding: clamp(1rem, 5vw, 4rem) }
+nav, footer { font-size: .94rem } a { color: #135751 }
+h1, h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; line-height: 1.12 }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); max-width: 19ch; margin: 1.1rem 0 }
+h2 { font-size: 1.7rem; margin: .3rem 0 }
+p { line-height: 1.55; max-width: 75ch }
+section { padding: 1.4rem 0; border-top: 1px solid #babfb5 }
+audio { width: min(100%, 30rem); margin: .2rem 0 .8rem }
+dl { display: grid; grid-template-columns: minmax(8rem, 10rem) 1fr; gap: .3rem .8rem; margin: 0 }
+dt { color: #39534d; font-weight: 650 } dd { margin: 0 } footer { border-top: 1px solid #babfb5; padding-top: 1rem }
+@media(max-width: 32rem) { dl { grid-template-columns: 1fr } dd { margin-bottom: .45rem } }
+</style>
+</head>
+<body>
+<nav><a href="https://github.com/lxlxlxlxlxlx/whisper-acoustic-evidence">Project on GitHub</a></nav>
+<main>
+<h1>Listen to Whisper before and after a weight edit</h1>
+<p>Each recording went through the original Whisper large-v3-turbo and the same model with the unified CTranslate2 patch. Press play and compare the exact decoded text below. The five recordings are synthetic listening examples selected to show both gains and errors.</p>
+<section><h2>Spanish speech translated to English</h2><p>The synthetic voice says “El cielo es azul.” The intended English is “The sky is blue.”</p>
+<audio controls preload="none" aria-label="Spanish speech translated to English" src="audio/spanish-sky.wav"></audio>
+<dl><dt>Original Turbo</dt><dd>EL CIELO ES AZUL</dd><dt>Unified weight edit</dt><dd>The sky is blue.</dd></dl></section>
+<section><h2>Ten seconds of digital silence</h2><p>Every sample is zero. The expected transcript is empty.</p>
+<audio controls preload="none" aria-label="Ten seconds of digital silence" src="audio/silence.wav"></audio>
+<dl><dt>Original Turbo</dt><dd>Thank you.</dd><dt>Unified weight edit</dt><dd><em>Empty string</em></dd></dl></section>
+<section><h2>A voice after eight seconds of silence</h2><p>Listen past the silent lead-in for “Please close the blue door.” Both models retain the utterance.</p>
+<audio controls preload="none" aria-label="A voice after eight seconds of silence" src="audio/late-speech.wav"></audio>
+<dl><dt>Original Turbo</dt><dd>Please close the blue door.</dd><dt>Unified weight edit</dt><dd>Please close the blue door.</dd></dl></section>
+<section><h2>A short utterance lost after editing</h2><p>The French voice says “Merci beaucoup,” meaning “Thank you very much.” The original repeats the French and the edited model emits no text.</p>
+<audio controls preload="none" aria-label="A short utterance lost after editing" src="audio/french-thanks.wav"></audio>
+<dl><dt>Original Turbo</dt><dd>Merci beaucoup.</dd><dt>Unified weight edit</dt><dd><em>Empty string</em></dd></dl></section>
+<section><h2>A six-second electrical hum</h2><p>A synthetic 120 Hz tone and its second harmonic contain no spoken words. The original emits a single period.</p>
+<audio controls preload="none" aria-label="A six-second electrical hum" src="audio/hum.wav"></audio>
+<dl><dt>Original Turbo</dt><dd>.</dd><dt>Unified weight edit</dt><dd><em>Empty string</em></dd></dl></section>
+</main>
+<footer><a href="https://github.com/lxlxlxlxlxlx/whisper-acoustic-evidence/blob/main/evidence/audio-examples.json">Decode settings, outputs and audio checksums</a> · <a href="https://github.com/lxlxlxlxlxlx/whisper-acoustic-evidence/blob/main/ct2_study/README.md">Reproduce the comparison</a></footer>
+</body>
+</html>

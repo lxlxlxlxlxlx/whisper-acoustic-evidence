@@ -2,18 +2,32 @@
 
 On 30 seconds of digital silence, Whisper large-v3-turbo produced “Thank you.” When a single word was erased from an otherwise intact sentence, it sometimes supplied a plausible replacement. The first error calls for ending a window. The second calls for leaving a gap and continuing with the words that follow.
 
-This repository contains two experiments on that distinction. One edits 64 rows in the decoder's final cross-attention value projection. The other keeps Whisper frozen and uses frame-level character and speech-activity evidence from its encoder to score proposed text during generation.
+## Listen to the same audio before and after editing
+
+[Open the audio player](https://lxlxlxlxlxlx.github.io/whisper-acoustic-evidence/) to hear the inputs alongside their actual outputs. Each row compares the original model with the unified CTranslate2 weight edit on the same WAV and decoding settings. An empty string means the model produced no text.
+
+| Audio input | Task | Original Whisper Turbo | Unified weight edit |
+|---|---|---|---|
+| [Spanish speech · “El cielo es azul.”](docs/audio/spanish-sky.wav) | Translate to English | “EL CIELO ES AZUL” | **“The sky is blue.”** |
+| [Digital silence · 10 seconds](docs/audio/silence.wav) | Transcribe | “Thank you.” | **Empty string** |
+| [Eight seconds of silence, then speech](docs/audio/late-speech.wav) | Transcribe | “Please close the blue door.” | “Please close the blue door.” |
+| [French speech · “Merci beaucoup.”](docs/audio/french-thanks.wav) | Translate to English | “Merci beaucoup.” | **Empty string — speech lost** |
+
+The clips are synthetic examples chosen to make the behavior audible. The player includes a fifth input, a low electrical hum. The separate 270-input test set below gives a broader picture. [Exact outputs and WAV hashes](evidence/audio-examples.json) · [Replay these examples](ct2_study/README.md#reconstruct-a-model-and-replay-the-examples)
+
+## Three approaches
 
 | Experiment | Paired result | Remaining failure |
 |---|---|---|
 | V2 weight edit, whole-window noise | Empty transcripts increased from 0/104 to 104/104 on development inputs and from 0/18 to 16/18 on fresh synthetic noises. | Two fresh chirplets still produced text. The edit left the earlier word-erasure outcomes unchanged. |
 | Local acoustic decoding, internal word erasures | Filled words fell from 17/32 to 9/32. All 199 ordinary-speech token sequences matched the control, and 40/40 non-speech inputs ended with empty text. | Nine erased words still received text. Decoder-only time was 235 s versus 107 s for the matched control. |
+| CTranslate2 feed-forward and attention edits, seven behaviors | On the five-task test set, the unified edit silenced 70/70 vocal and environmental negatives (original 1/70). Translation chrF2 rose from 19.58 to 35.22 in the archive (35.77 on replay). | Two of eight late-onset speech controls became empty. Medical dictation WER increased from 16.24% to 19.19% on a separate 24-recording regression set. |
 
-The experiments used different decoders and test sets. In the erasure study the 32 target words came from eight source clusters, with automatically estimated boundaries. The paired 95% interval for the change in fill rate was −43.8 to −8.8 percentage points. [Research report](docs/research-report.md) · [Evaluation protocol](docs/evaluation.md)
+The experiments used different decoders and test sets. In the erasure study the 32 target words came from eight source clusters, with automatically estimated boundaries. The paired 95% interval for the change in fill rate was −43.8 to −8.8 percentage points. [Acoustic-evidence report](docs/research-report.md) · [Seven-behavior CT2 study](ct2_study/README.md) · [Evaluation protocol](docs/evaluation.md)
 
 ## Quick start
 
-Use Python 3.12 in a fresh environment. The probability tests run on CPU with synthetic inputs and require only PyTorch.
+For the audio demo, follow the [CTranslate2 reconstruction and replay commands](ct2_study/README.md#reconstruct-a-model-and-replay-the-examples). For the V2 patch and the local acoustic decoder, use Python 3.12 in a fresh environment. The probability tests run on CPU with synthetic inputs and require only PyTorch.
 
 ```bash
 python -m venv .venv
@@ -51,4 +65,4 @@ python transcribe.py your-audio.wav --source "$SOURCE" --compare
 | Which results can I inspect without a GPU? | [V2 confirmation counts](evidence/weight-edit-confirmation.json) · [Local decoding totals and controls](evidence/local-decoding-confirmation.json) · [Exhaustive-path tests](tests/test_local_support.py) |
 | Which weights and inputs do I need? | [Reproduction notes](docs/reproduction.md) · [Weight-edit manifest](patch/manifest.json) |
 
-The release includes implementation, project-trained readouts, a compact V2 bit-difference patch and aggregate evidence. Aggregate results are provided for the archived cohorts. For a new transcription, supply your own audio and the original Whisper checkpoint.
+The release contains the weight deltas, encoder readouts, evaluation code, aggregate results and synthetic demo audio. Supply the original Whisper checkpoint to run inference on your own recordings.

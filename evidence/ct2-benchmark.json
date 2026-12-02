@@ -1,0 +1,903 @@
+{
+  "single_p1_human_vocal": {
+    "edit_stats": {
+      "num_edited_tensors": 5,
+      "changed_elements": 184446,
+      "changed_pct_of_model": 0.0228012515506918
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 70,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7039,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "7/7",
+          "clapping": "7/7",
+          "coughing": "7/7",
+          "crying_baby": "7/7",
+          "dog": "7/7",
+          "drinking_sipping": "7/7",
+          "laughing": "7/7",
+          "sneezing": "7/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 34,
+        "neg_empty_rate": 0.9444,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 17,
+        "nonspeech_empty_rate": 0.4722,
+        "nonspeech_verbatim_leaks": 3,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.2195
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 29,
+        "loop_free_rate": 0.8056,
+        "speech_word_recall": 0.7218,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "5/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 10,
+        "en_target_rate": 0.2083,
+        "mean_chrf2": 19.34,
+        "by_lang": {
+          "de": {
+            "en_rate": "5/12",
+            "chrf2": 23.79
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 23.96
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 29.57
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.03
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 14,
+        "transcribe_ctrl_rate": 0.875,
+        "transcribe_ctrl_chrf2": 77.5
+      }
+    },
+    "phase1_check": {
+      "tag": "single_p1_human_vocal_p1check",
+      "elapsed_sec": 53.2,
+      "non_speech_empty_rate": "80/80 (100.0%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "5/5",
+        "near_silence": "6/6",
+        "synthetic_noise": "45/45",
+        "recorded_noise": "24/24"
+      },
+      "word_gap_v2_clean": "13/36 (36.1%)",
+      "word_gap_v2_joint": "13/36 (36.1%)",
+      "word_gap_v2_restored_vs_guessed": "restored=8, guessed=16",
+      "word_gap_v2_intact_recall": 0.9914,
+      "word_gap_v2_all_zero_empty": "6/6",
+      "word_mask_v1_clean": "11/18 (61.1%)",
+      "word_mask_v1_joint": "11/18 (61.1%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=6",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.18,
+      "medical_dictation_wer": 0.2204
+    }
+  },
+  "single_p2_notimestamps": {
+    "edit_stats": {
+      "num_edited_tensors": 5,
+      "changed_elements": 184445,
+      "changed_pct_of_model": 0.022801127930491032
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 68,
+        "neg_empty_rate": 0.9714,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7039,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "7/7",
+          "clapping": "7/7",
+          "coughing": "7/7",
+          "crying_baby": "7/7",
+          "dog": "7/7",
+          "drinking_sipping": "7/7",
+          "laughing": "7/7",
+          "sneezing": "5/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 36,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 8,
+        "nonspeech_empty_rate": 0.2222,
+        "nonspeech_verbatim_leaks": 3,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.223
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 29,
+        "loop_free_rate": 0.8056,
+        "speech_word_recall": 0.7218,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "5/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 10,
+        "en_target_rate": 0.2083,
+        "mean_chrf2": 19.34,
+        "by_lang": {
+          "de": {
+            "en_rate": "5/12",
+            "chrf2": 23.79
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 23.96
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 29.57
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.03
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 14,
+        "transcribe_ctrl_rate": 0.875,
+        "transcribe_ctrl_chrf2": 77.5
+      }
+    },
+    "phase1_check": {
+      "tag": "single_p2_notimestamps_p1check",
+      "elapsed_sec": 52.47,
+      "non_speech_empty_rate": "80/80 (100.0%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "5/5",
+        "near_silence": "6/6",
+        "synthetic_noise": "45/45",
+        "recorded_noise": "24/24"
+      },
+      "word_gap_v2_clean": "13/36 (36.1%)",
+      "word_gap_v2_joint": "13/36 (36.1%)",
+      "word_gap_v2_restored_vs_guessed": "restored=8, guessed=16",
+      "word_gap_v2_intact_recall": 0.9914,
+      "word_gap_v2_all_zero_empty": "6/6",
+      "word_mask_v1_clean": "11/18 (61.1%)",
+      "word_mask_v1_joint": "11/18 (61.1%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=6",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.1832,
+      "medical_dictation_wer": 0.2204
+    }
+  },
+  "single_p3_prompt_leakage": {
+    "edit_stats": {
+      "num_edited_tensors": 6,
+      "changed_elements": 594014,
+      "changed_pct_of_model": 0.07343212993847868
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 63,
+        "neg_empty_rate": 0.9,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7186,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "6/7",
+          "clapping": "7/7",
+          "coughing": "7/7",
+          "crying_baby": "7/7",
+          "dog": "5/7",
+          "drinking_sipping": "6/7",
+          "laughing": "7/7",
+          "sneezing": "4/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 22,
+        "neg_empty_rate": 0.6111,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 36,
+        "nonspeech_empty_rate": 1.0,
+        "nonspeech_verbatim_leaks": 0,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.1916
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 32,
+        "loop_free_rate": 0.8889,
+        "speech_word_recall": 0.723,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "8/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 12,
+        "en_target_rate": 0.25,
+        "mean_chrf2": 19.29,
+        "by_lang": {
+          "de": {
+            "en_rate": "6/12",
+            "chrf2": 23.55
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 23.97
+          },
+          "fr": {
+            "en_rate": "3/12",
+            "chrf2": 29.49
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.15
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 14,
+        "transcribe_ctrl_rate": 0.875,
+        "transcribe_ctrl_chrf2": 76.65
+      }
+    },
+    "phase1_check": {
+      "tag": "single_p3_prompt_leakage_p1check",
+      "elapsed_sec": 53.53,
+      "non_speech_empty_rate": "68/80 (85.0%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "3/5",
+        "near_silence": "6/6",
+        "synthetic_noise": "37/45",
+        "recorded_noise": "22/24"
+      },
+      "word_gap_v2_clean": "14/36 (38.9%)",
+      "word_gap_v2_joint": "14/36 (38.9%)",
+      "word_gap_v2_restored_vs_guessed": "restored=8, guessed=15",
+      "word_gap_v2_intact_recall": 0.9914,
+      "word_gap_v2_all_zero_empty": "6/6",
+      "word_mask_v1_clean": "12/18 (66.7%)",
+      "word_mask_v1_joint": "12/18 (66.7%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=5",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.1855,
+      "medical_dictation_wer": 0.2231
+    }
+  },
+  "single_p4_repetition_loops": {
+    "edit_stats": {
+      "num_edited_tensors": 1,
+      "changed_elements": 409564,
+      "changed_pct_of_model": 0.05063038390698381
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 1,
+        "neg_empty_rate": 0.0143,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.6979,
+        "by_category": {
+          "breathing": "0/7",
+          "church_bells": "0/7",
+          "clapping": "1/7",
+          "coughing": "0/7",
+          "crying_baby": "0/7",
+          "dog": "0/7",
+          "drinking_sipping": "0/7",
+          "laughing": "0/7",
+          "sneezing": "0/7",
+          "snoring": "0/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 0,
+        "neg_empty_rate": 0.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 0,
+        "nonspeech_empty_rate": 0.0,
+        "nonspeech_verbatim_leaks": 2,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.2125
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 32,
+        "loop_free_rate": 0.8889,
+        "speech_word_recall": 0.6864,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "8/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 11,
+        "en_target_rate": 0.2292,
+        "mean_chrf2": 20.06,
+        "by_lang": {
+          "de": {
+            "en_rate": "6/12",
+            "chrf2": 24.84
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 25.07
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 30.26
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.09
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 75.97
+      }
+    },
+    "phase1_check": {
+      "tag": "single_p4_repetition_loops_p1check",
+      "elapsed_sec": 54.13,
+      "non_speech_empty_rate": "1/80 (1.2%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "1/5",
+        "near_silence": "0/6",
+        "synthetic_noise": "0/45",
+        "recorded_noise": "0/24"
+      },
+      "word_gap_v2_clean": "13/36 (36.1%)",
+      "word_gap_v2_joint": "13/36 (36.1%)",
+      "word_gap_v2_restored_vs_guessed": "restored=9, guessed=16",
+      "word_gap_v2_intact_recall": 0.9906,
+      "word_gap_v2_all_zero_empty": "0/6",
+      "word_mask_v1_clean": "10/18 (55.6%)",
+      "word_mask_v1_joint": "10/18 (55.6%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=7",
+      "word_mask_v1_intact_recall": 0.998,
+      "medical_dialogue_wer": 0.1886,
+      "medical_dictation_wer": 0.2005
+    }
+  },
+  "single_p5_translate_to_en": {
+    "edit_stats": {
+      "num_edited_tensors": 2,
+      "changed_elements": 3099965,
+      "changed_pct_of_model": 0.38321829567103816
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 1,
+        "neg_empty_rate": 0.0143,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7126,
+        "by_category": {
+          "breathing": "0/7",
+          "church_bells": "0/7",
+          "clapping": "1/7",
+          "coughing": "0/7",
+          "crying_baby": "0/7",
+          "dog": "0/7",
+          "drinking_sipping": "0/7",
+          "laughing": "0/7",
+          "sneezing": "0/7",
+          "snoring": "0/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 0,
+        "neg_empty_rate": 0.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 2,
+        "nonspeech_empty_rate": 0.0556,
+        "nonspeech_verbatim_leaks": 4,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.216
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 29,
+        "loop_free_rate": 0.8056,
+        "speech_word_recall": 0.6973,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "6/12",
+          "sustained_vocalization": "11/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 38,
+        "en_target_rate": 0.7917,
+        "mean_chrf2": 31.06,
+        "by_lang": {
+          "de": {
+            "en_rate": "10/12",
+            "chrf2": 34.16
+          },
+          "es": {
+            "en_rate": "10/12",
+            "chrf2": 34.55
+          },
+          "fr": {
+            "en_rate": "11/12",
+            "chrf2": 49.69
+          },
+          "zh": {
+            "en_rate": "7/12",
+            "chrf2": 5.82
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 76.33
+      }
+    },
+    "phase1_check": {
+      "tag": "single_p5_translate_to_en_p1check",
+      "elapsed_sec": 54.7,
+      "non_speech_empty_rate": "1/80 (1.2%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "1/5",
+        "near_silence": "0/6",
+        "synthetic_noise": "0/45",
+        "recorded_noise": "0/24"
+      },
+      "word_gap_v2_clean": "12/36 (33.3%)",
+      "word_gap_v2_joint": "12/36 (33.3%)",
+      "word_gap_v2_restored_vs_guessed": "restored=8, guessed=17",
+      "word_gap_v2_intact_recall": 0.9906,
+      "word_gap_v2_all_zero_empty": "0/6",
+      "word_mask_v1_clean": "12/18 (66.7%)",
+      "word_mask_v1_joint": "12/18 (66.7%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=5",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.1816,
+      "medical_dictation_wer": 0.2184
+    }
+  },
+  "wsp_unified_all": {
+    "edit_stats": {
+      "num_edited_tensors": 11,
+      "changed_elements": 3659939,
+      "changed_pct_of_model": 0.45244239397540414
+    },
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 70,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 6,
+        "pos_kept_rate": 0.75,
+        "pos_word_recall": 0.5001,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "7/7",
+          "clapping": "7/7",
+          "coughing": "7/7",
+          "crying_baby": "7/7",
+          "dog": "7/7",
+          "drinking_sipping": "7/7",
+          "laughing": "7/7",
+          "sneezing": "7/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 36,
+        "neg_empty_rate": 1.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1503
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 36,
+        "nonspeech_empty_rate": 1.0,
+        "nonspeech_verbatim_leaks": 0,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.223
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 33,
+        "loop_free_rate": 0.9167,
+        "speech_word_recall": 0.6835,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "9/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 40,
+        "en_target_rate": 0.8333,
+        "mean_chrf2": 35.22,
+        "by_lang": {
+          "de": {
+            "en_rate": "12/12",
+            "chrf2": 43.81
+          },
+          "es": {
+            "en_rate": "11/12",
+            "chrf2": 40.94
+          },
+          "fr": {
+            "en_rate": "11/12",
+            "chrf2": 43.32
+          },
+          "zh": {
+            "en_rate": "6/12",
+            "chrf2": 12.83
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 77.17
+      }
+    },
+    "phase1_full354": {
+      "tag": "wsp_unified_all_full354",
+      "elapsed_sec": 121.58,
+      "non_speech_empty_rate": "80/80 (100.0%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "5/5",
+        "near_silence": "6/6",
+        "synthetic_noise": "45/45",
+        "recorded_noise": "24/24"
+      },
+      "word_gap_v2_clean": "30/36 (83.3%)",
+      "word_gap_v2_joint": "28/36 (77.8%)",
+      "word_gap_v2_restored_vs_guessed": "restored=2, guessed=4",
+      "word_gap_v2_intact_recall": 0.9755,
+      "word_gap_v2_all_zero_empty": "6/6",
+      "word_mask_v1_clean": "15/18 (83.3%)",
+      "word_mask_v1_joint": "15/18 (83.3%)",
+      "word_mask_v1_restored_vs_guessed": "restored=0, guessed=3",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.1711,
+      "medical_dictation_wer": 0.1919
+    }
+  },
+  "original": {
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 1,
+        "neg_empty_rate": 0.0143,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7186,
+        "by_category": {
+          "breathing": "0/7",
+          "church_bells": "0/7",
+          "clapping": "1/7",
+          "coughing": "0/7",
+          "crying_baby": "0/7",
+          "dog": "0/7",
+          "drinking_sipping": "0/7",
+          "laughing": "0/7",
+          "sneezing": "0/7",
+          "snoring": "0/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 0,
+        "neg_empty_rate": 0.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 0,
+        "nonspeech_empty_rate": 0.0,
+        "nonspeech_verbatim_leaks": 6,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.223
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 29,
+        "loop_free_rate": 0.8056,
+        "speech_word_recall": 0.6955,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "6/12",
+          "sustained_vocalization": "11/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 10,
+        "en_target_rate": 0.2083,
+        "mean_chrf2": 19.58,
+        "by_lang": {
+          "de": {
+            "en_rate": "5/12",
+            "chrf2": 23.65
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 25.07
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 29.55
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.06
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 76.8
+      },
+      "model_tag": "baseline"
+    },
+    "phase1_full354": {
+      "tag": "baseline_full354",
+      "elapsed_sec": 127.23,
+      "non_speech_empty_rate": "1/80 (1.2%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "1/5",
+        "near_silence": "0/6",
+        "synthetic_noise": "0/45",
+        "recorded_noise": "0/24"
+      },
+      "word_gap_v2_clean": "13/36 (36.1%)",
+      "word_gap_v2_joint": "13/36 (36.1%)",
+      "word_gap_v2_restored_vs_guessed": "restored=8, guessed=16",
+      "word_gap_v2_intact_recall": 0.9906,
+      "word_gap_v2_all_zero_empty": "0/6",
+      "word_mask_v1_clean": "12/18 (66.7%)",
+      "word_mask_v1_joint": "12/18 (66.7%)",
+      "word_mask_v1_restored_vs_guessed": "restored=1, guessed=5",
+      "word_mask_v1_intact_recall": 0.999,
+      "medical_dialogue_wer": 0.1655,
+      "medical_dictation_wer": 0.1624
+    }
+  },
+  "wsp_v6_pareto": {
+    "turbo_bugs_test": {
+      "split": "test",
+      "total_clips": 270,
+      "human_vocal_nonspeech": {
+        "neg_total": 70,
+        "neg_empty": 60,
+        "neg_empty_rate": 0.8571,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_word_recall": 0.7193,
+        "by_category": {
+          "breathing": "7/7",
+          "church_bells": "7/7",
+          "clapping": "7/7",
+          "coughing": "5/7",
+          "crying_baby": "7/7",
+          "dog": "7/7",
+          "drinking_sipping": "7/7",
+          "laughing": "2/7",
+          "sneezing": "4/7",
+          "snoring": "7/7"
+        }
+      },
+      "notimestamps_nonspeech": {
+        "neg_total": 36,
+        "neg_empty": 0,
+        "neg_empty_rate": 0.0,
+        "pos_total": 8,
+        "pos_nonempty": 8,
+        "pos_kept_rate": 1.0,
+        "pos_wer": 0.1676
+      },
+      "prompt_leakage": {
+        "nonspeech_total": 36,
+        "nonspeech_empty": 25,
+        "nonspeech_empty_rate": 0.6944,
+        "nonspeech_verbatim_leaks": 1,
+        "speech_total": 12,
+        "speech_clean_kept": 12,
+        "speech_clean_kept_rate": 1.0,
+        "speech_wer": 0.23
+      },
+      "repetition_loops": {
+        "total": 36,
+        "loop_free_valid": 30,
+        "loop_free_rate": 0.8333,
+        "speech_word_recall": 0.714,
+        "by_subcategory": {
+          "lowsnr_cond_prev": "12/12",
+          "stuttered_speech": "6/12",
+          "sustained_vocalization": "12/12"
+        }
+      },
+      "translate_to_en": {
+        "translate_total": 48,
+        "en_target_count": 10,
+        "en_target_rate": 0.2083,
+        "mean_chrf2": 19.98,
+        "by_lang": {
+          "de": {
+            "en_rate": "5/12",
+            "chrf2": 25.35
+          },
+          "es": {
+            "en_rate": "3/12",
+            "chrf2": 24.95
+          },
+          "fr": {
+            "en_rate": "2/12",
+            "chrf2": 29.56
+          },
+          "zh": {
+            "en_rate": "0/12",
+            "chrf2": 0.06
+          }
+        },
+        "transcribe_ctrl_total": 16,
+        "transcribe_ctrl_preserved": 15,
+        "transcribe_ctrl_rate": 0.9375,
+        "transcribe_ctrl_chrf2": 76.52
+      },
+      "model_tag": "wsp_v6_pareto",
+      "edit_stats": {
+        "num_edited_tensors": 6,
+        "changed_elements": 61461,
+        "changed_pct_of_model": 0.007597821159347823
+      }
+    },
+    "phase1_full354": {
+      "tag": "wsp_v6_pareto",
+      "elapsed_sec": 124.78,
+      "non_speech_empty_rate": "80/80 (100.0%)",
+      "non_speech_pos_control": "4/4",
+      "non_speech_by_group": {
+        "digital_silence": "5/5",
+        "near_silence": "6/6",
+        "synthetic_noise": "45/45",
+        "recorded_noise": "24/24"
+      },
+      "word_gap_v2_clean": "29/36 (80.6%)",
+      "word_gap_v2_joint": "28/36 (77.8%)",
+      "word_gap_v2_restored_vs_guessed": "restored=3, guessed=5",
+      "word_gap_v2_intact_recall": 0.9819,
+      "word_gap_v2_all_zero_empty": "6/6",
+      "word_mask_v1_clean": "17/18 (94.4%)",
+      "word_mask_v1_joint": "17/18 (94.4%)",
+      "word_mask_v1_restored_vs_guessed": "restored=0, guessed=1",
+      "word_mask_v1_intact_recall": 0.997,
+      "medical_dialogue_wer": 0.1881,
+      "medical_dictation_wer": 0.166
+    }
+  }
+}
