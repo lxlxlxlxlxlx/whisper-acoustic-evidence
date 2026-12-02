@@ -1,0 +1,15 @@
+{
+  "tensor": "model.decoder.layers.3.encoder_attn.v_proj.weight",
+  "source_revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "source_sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+  "edited_matrix_sha256": "a3f7d573fcc73082b6ffa8a5e427fea08db4d11a36456f90beb37d5879d38cd6",
+  "original_shape": [
+    1280,
+    1280
+  ],
+  "actual_changed": 81618,
+  "bitwise_changed": 81619,
+  "hf_sha256": "9b373824ee2f6ee2329a6140f290594f3c178320c40269a70ae9fe2af2864dd0",
+  "candidate_ct2_sha256": "7a1888e93fb7096ef8d2d360eb9b4b111c266e0359b73ec962796103e662dfb6",
+  "mask_sha256": "1a85e4f8775c46b244c9c009f3d84b593bbbc14e115870a717c3fb54dc54fdcd"
+}

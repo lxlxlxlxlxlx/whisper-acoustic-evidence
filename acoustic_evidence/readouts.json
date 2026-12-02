@@ -1,0 +1,13 @@
+{
+  "parameters": {
+    "mode": "hard",
+    "threshold": 0.8,
+    "weight": 0.1,
+    "penalty_floor": 2.0,
+    "max_new_tokens": 128,
+    "topk": 16,
+    "scorer_device": "cpu"
+  },
+  "source_sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+  "readouts_sha256": "b5b6eb77c64364c17cc2cc2180e2939e4b874842d75337bb960b38a4cd928caf"
+}

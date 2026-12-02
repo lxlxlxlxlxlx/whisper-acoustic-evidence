@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.22.1",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.5",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4",
+    "rapidfuzz": "3.14.6"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 610.88",
+  "decode": {
+    "implementation": "WhisperModel.transcribe",
+    "compute_type": "float16",
+    "device": "cuda",
+    "language": "en",
+    "beam_size": 1,
+    "best_of": 1,
+    "temperature": 0,
+    "vad_filter": false,
+    "condition_on_previous_text": false,
+    "no_speech_threshold": 0.6,
+    "log_prob_threshold": -1.0,
+    "suppress_blank": true,
+    "without_timestamps": false,
+    "word_timestamps_non_speech": false,
+    "word_timestamps_gap": true,
+    "max_new_tokens_whisper": null,
+    "note": "Unspecified arguments resolved from installed faster-whisper 1.2.1 source; generic max_new_tokens=256 option is not passed to Whisper."
+  }
+}

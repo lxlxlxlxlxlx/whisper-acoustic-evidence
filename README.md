@@ -1,0 +1,54 @@
+# When Whisper transcribes silence
+
+On 30 seconds of digital silence, Whisper large-v3-turbo produced “Thank you.” When a single word was erased from an otherwise intact sentence, it sometimes supplied a plausible replacement. The first error calls for ending a window. The second calls for leaving a gap and continuing with the words that follow.
+
+This repository contains two experiments on that distinction. One edits 64 rows in the decoder's final cross-attention value projection. The other keeps Whisper frozen and uses frame-level character and speech-activity evidence from its encoder to score proposed text during generation.
+
+| Experiment | Paired result | Remaining failure |
+|---|---|---|
+| V2 weight edit, whole-window noise | Empty transcripts increased from 0/104 to 104/104 on development inputs and from 0/18 to 16/18 on fresh synthetic noises. | Two fresh chirplets still produced text. The edit left the earlier word-erasure outcomes unchanged. |
+| Local acoustic decoding, internal word erasures | Filled words fell from 17/32 to 9/32. All 199 ordinary-speech token sequences matched the control, and 40/40 non-speech inputs ended with empty text. | Nine erased words still received text. Decoder-only time was 235 s versus 107 s for the matched control. |
+
+The experiments used different decoders and test sets. In the erasure study the 32 target words came from eight source clusters, with automatically estimated boundaries. The paired 95% interval for the change in fill rate was −43.8 to −8.8 percentage points. [Research report](docs/research-report.md) · [Evaluation protocol](docs/evaluation.md)
+
+## Quick start
+
+Use Python 3.12 in a fresh environment. The probability tests run on CPU with synthetic inputs and require only PyTorch.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.9.1
+python -m unittest discover -s tests -v
+```
+
+Audio inference uses the FFmpeg executable on your PATH to produce mono 16 kHz samples. For model inference or reconstruction, install the recorded packages and obtain a local copy of the original checkpoint. For the GPU decoding experiment, use a CUDA-enabled PyTorch installation. The published runs used CUDA 12.8 and an RTX 3090. [Original Whisper Turbo snapshot](https://huggingface.co/openai/whisper-large-v3-turbo/tree/41f01f3fe87f28c78e2fbf8b568835947dd65ed9) · [Recorded environment](evidence/environment.json)
+
+```bash
+python -m pip install -r requirements.txt
+SOURCE=/path/to/original/whisper-large-v3-turbo
+```
+
+**Reconstruct the V2 edit.** The first command checks the source, applies the bit differences in memory and verifies the edited matrix. The second also writes a Hugging Face checkpoint to a new directory and checks its full weight-file hash.
+
+```bash
+python verify_patch.py --source "$SOURCE"
+python verify_patch.py --source "$SOURCE" --output checkpoints/whisper-turbo-v2
+```
+
+**Compare local acoustic decoding with its control.** Both decoders use the original checkpoint and the same audio. The command prints a JSON object with the transcript, per-window tokens and termination flags. The default is CUDA. Use `--device cpu` for a CPU run in FP32. The historical local-decoder results used CUDA FP16 for Whisper.
+
+```bash
+python transcribe.py your-audio.wav --source "$SOURCE" --compare
+```
+
+## Where to look
+
+| Question | Files |
+|---|---|
+| Why did the early edits silence real speech? Why did a 60 ms timestamp shift matter? | [Timestamp experiment](docs/weight-edit.md) · [Research report](docs/research-report.md) |
+| How does the decoder estimate acoustic support for one proposed word? | [Method and worked example](docs/local-decoding.md) · [Span posterior](acoustic_evidence/ctc_local_support.py) · [Decoding implementation](acoustic_evidence/decoding.py) |
+| Which results can I inspect without a GPU? | [V2 confirmation counts](evidence/weight-edit-confirmation.json) · [Local decoding totals and controls](evidence/local-decoding-confirmation.json) · [Exhaustive-path tests](tests/test_local_support.py) |
+| Which weights and inputs do I need? | [Reproduction notes](docs/reproduction.md) · [Weight-edit manifest](patch/manifest.json) |
+
+The release includes implementation, project-trained readouts, a compact V2 bit-difference patch and aggregate evidence. Aggregate results are provided for the archived cohorts. For a new transcription, supply your own audio and the original Whisper checkpoint.
