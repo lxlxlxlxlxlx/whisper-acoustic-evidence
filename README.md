@@ -1,5 +1,10 @@
 # When Whisper transcribes silence
 
+- **Problem:** Whisper writes fluent text for silence, noise and words that were never spoken.
+- **Method:** Edit selected model weights, or check each proposed word against acoustic evidence read from the frozen encoder.
+- **Main result:** In a frozen 270-input test, local acoustic decoding cut invented words at erased positions from 17/32 to 9/32 and left all 199 ordinary-speech token sequences unchanged. It took about 2.2 times the decoder time.
+- **Try it:** [Listen to before-and-after audio](https://lxlxlxlxlxlx.github.io/whisper-acoustic-evidence/) or go to the [quick start](#quick-start).
+
 On 30 seconds of digital silence, Whisper large-v3-turbo produced “Thank you.” When a single word was erased from an otherwise intact sentence, it sometimes supplied a plausible replacement. The first error calls for ending a window. The second calls for leaving a gap and continuing with the words that follow.
 
 ## Listen to the same audio before and after editing
